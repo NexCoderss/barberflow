@@ -1,0 +1,59 @@
+
+// Cada empresa possui seu prórpio conjunto de dados isolado
+Table empresa {
+  id int [pk, increment]
+  nome varchar(100)
+  cnpj varchar(20)
+  logo_url varchar(255)
+  cor_primaria varchar(7)
+  cor_secundaria varchar(7)
+  horario_funcionamento varchar(100)
+}
+
+// Uma empresa pode ter vários usuários (1:N)
+Table usuario {
+  id int [pk, increment]
+  nome varchar(100)
+  email varchar(100)
+  senha varchar(255) // Armazenar com hash (ex: bcrypt)
+  tipo enum('barbeiro', 'admin')
+  empresa_id int [ref: > empresa.id]
+}
+
+// Cada barbeiro está vinculado a um usuário (1:1)
+// Uma empresa pode ter vários barbeiros (1:N)
+Table barbeiro {
+  id int [pk, increment]
+  usuario_id int [ref: > usuario.id]
+  especialidade varchar(100)
+  empresa_id int [ref: > empresa.id]
+}
+
+// Uma empresa pode ter vários clientes (1:N)
+Table cliente {
+  id bigint [pk, increment]
+  nome varchar(100)
+  telefone varchar(20)
+  empresa_id int [ref: > empresa.id]
+}
+
+// Uma empresa pode oferecer vários serviços (1:N)
+Table servico {
+  id int [pk, increment]
+  nome varchar(100)
+  duracao int // duração em minutos
+  preco decimal(10,2)
+  empresa_id int [ref: > empresa.id]
+}
+
+// Cada agendamento está vinculado a um cliente, barbeiro e serviço
+// Uma empresa pode ter vários agendamentos (1:N)
+Table agendamento {
+  id bigint [pk, increment]
+  cliente_id bigint [ref: > cliente.id]
+  barbeiro_id int [ref: > barbeiro.id]
+  servico_id bigint [ref: > servico.id]
+  data_hora datetime
+  observacoes varchar(255)
+  empresa_id int [ref: > empresa.id]
+}
