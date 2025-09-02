@@ -1,1 +1,26 @@
+# Compilados e diretórios de build
 target/
+bin/
+build/
+
+# Arquivos de log
+*.log
+
+# Configurações locais
+*.iml
+*.idea/
+*.classpath
+*.project
+*.settings/
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# Ambiente
+.env
+
+# Dependências geradas
+*.jar
+*.war
+*.ear
